@@ -1,36 +1,40 @@
 import java.io.*;
 import java.util.*;
 
-public class Main {
+class Main {
+    static StringBuilder sb = new StringBuilder();
+    static int n, m;
+    static int[] arr;
     static boolean[] visited;
-    static int[] printer;
-    static int N, M;
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        StringTokenizer st = new StringTokenizer(br.readLine());
-        N = Integer.parseInt(st.nextToken());
-        M = Integer.parseInt(st.nextToken());
+        StringTokenizer st;
 
-        visited = new boolean[N+1];
-        printer = new int[M+1];
-        dfs(1);
+        st = new StringTokenizer(br.readLine());
+        n = Integer.parseInt(st.nextToken());
+        m = Integer.parseInt(st.nextToken());
+        arr = new int[n+1];
+        visited = new boolean[n+1];
+
+        dfs(0, 0);
+
+        System.out.println(sb.toString());
     }
 
-    static void dfs(int pos) {
-        if(pos == M+1) {
-            StringBuilder sb = new StringBuilder();
-            for(int i = 1; i <= M; i++) {
-                sb.append(printer[i]).append(' ');
+    static void dfs(int now, int depth) {
+        if(depth == m) {
+            for(int i = 1; i <= m; i++) {
+                sb.append(arr[i]).append(' ');
             }
-            System.out.println(sb.toString());
+            sb.append('\n');
             return;
         }
 
-        for(int i = 1; i <= N; i++) {
+        for(int i = 1; i <= n; i++) {
             if(visited[i]) continue;
+            arr[depth+1] = i;
             visited[i] = true;
-            printer[pos] = i;
-            dfs(pos+1);
+            dfs(i, depth + 1);
             visited[i] = false;
         }
     }
