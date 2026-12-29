@@ -1,43 +1,36 @@
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.util.StringTokenizer;
+import java.io.*;
+import java.util.*;
 
-public class Main {
-	
-	static int N, M, arr[];
-	static boolean visit[];
-	static StringBuilder sb = new StringBuilder();
-	public static void main(String[] args) throws Exception{
-		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-		StringTokenizer st = new StringTokenizer(br.readLine());
-		
-		N = Integer.parseInt(st.nextToken());
-		M = Integer.parseInt(st.nextToken());
-		
-		arr = new int[M];
-		visit = new boolean[N+1];
-		dfs(0,0);
-		
-		System.out.println(sb.toString());
-	}
-	
-	static void dfs(int num, int depth) {
-		if(depth == M) {
-			for(int i = 0; i<M; i++) {
-				sb.append(arr[i]+" ");
-			}
-			sb.append("\n");
-			return;
-		}
-		
-		for(int i = num+1; i<=N; i++) {
-			if(!visit[i]) {
-				arr[depth] = i;
-				visit[i] = true;
-				dfs(i,depth+1);
-				visit[i] = false;
-			}
-		}
+class Main {
+    static StringBuilder sb = new StringBuilder();
+    static int n, m;
+    static int[] arr;
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer st;
 
-	}
+        st = new StringTokenizer(br.readLine());
+        n = Integer.parseInt(st.nextToken());
+        m = Integer.parseInt(st.nextToken());
+        arr = new int[n+1];
+
+        dfs(0, 0);
+
+        System.out.println(sb.toString());
+    }
+
+    static void dfs(int now, int depth) {
+        if(depth == m) {
+            for(int i = 1; i <= m; i++) {
+                sb.append(arr[i]).append(' ');
+            }
+            sb.append('\n');
+            return;
+        }
+
+        for(int i = now+1; i <= n; i++) {
+            arr[depth+1] = i;
+            dfs(i, depth + 1);
+        }
+    }
 }
