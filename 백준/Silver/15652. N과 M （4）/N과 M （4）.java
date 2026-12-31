@@ -1,41 +1,36 @@
 import java.io.*;
 import java.util.*;
 
-public class Main {
-    static int N,M;
-    static int arr[];
-    static boolean visit[];
+class Main {
     static StringBuilder sb = new StringBuilder();
+    static int n, m;
+    static int[] arr;
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer st;
 
-    public static void dfs(int depth, int idx) {
-        if (depth == M) {
-            for (int val : arr) {
-                sb.append(val + " ");
+        st = new StringTokenizer(br.readLine());
+        n = Integer.parseInt(st.nextToken());
+        m = Integer.parseInt(st.nextToken());
+        arr = new int[n+1];
+
+        dfs(1, 0);
+
+        System.out.println(sb.toString());
+    }
+
+    static void dfs(int now, int depth) {
+        if(depth == m) {
+            for(int i = 1; i <= m; i++) {
+                sb.append(arr[i]).append(' ');
             }
-            sb.append("\n");
+            sb.append('\n');
             return;
         }
 
-        for (int i = idx; i <= N; i++) {
-            arr[depth] = i;
-            dfs(depth + 1, i);
+        for(int i = now; i <= n; i++) {
+            arr[depth+1] = i;
+            dfs(i, depth + 1);
         }
-    }
-
-    public static void main(String[] args) throws IOException {
-        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
-        StringTokenizer st;
-
-
-        st = new StringTokenizer(br.readLine());
-        N = Integer.parseInt(st.nextToken());
-        M = Integer.parseInt(st.nextToken());
-        arr = new int[M];
-        visit = new boolean[N];
-        dfs(0, 1);
-        bw.write(sb.toString());
-        bw.close();
-        br.close();
     }
 }
